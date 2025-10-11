@@ -165,30 +165,6 @@ python -m unittest discover -s tests -v
 
 ---
 
-## Requirements
-Core dependencies (requirements.txt):
-
-```
-langchain==0.2.6
-langgraph==0.0.30
-langchain-community==0.2.6
-chromadb==0.4.24
-unstructured[all-docs]==0.13.0
-pytesseract==0.3.10
-pdfplumber==0.10.4
-pypdf==4.0.1
-python-docx==1.1.0
-ollama==0.1.4
-tqdm==4.66.2
-pandas==2.2.0
-numpy==1.26.4
-streamlit==1.38.0
-pytest==8.2.1
-unittest-xml-reporting==3.2.0
-```
-
----
-
 ## Author
 **Developed by Leonidas Mugema**  
 Austin, Texas  

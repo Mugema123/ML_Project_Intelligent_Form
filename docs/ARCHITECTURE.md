@@ -10,7 +10,7 @@ The **Intelligent Form Agent** is built around a modular, multi-agent architectu
 
 ```mermaid
 flowchart TD
-    A[User Input / Form Upload] --> B[UniversalDocumentLoader]
+    A[Form Upload / User Input] --> B[UniversalDocumentLoader]
     B --> C[VectorStoreManager]
     C --> D[Task Router]
     D -->|Summarize / Summary| E[Summarization Agent]

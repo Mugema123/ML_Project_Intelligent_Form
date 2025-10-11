@@ -9,11 +9,15 @@ ollama==0.1.8
 # Vector Database
 chromadb==0.4.24
 
-# Universal Document Processing
+# Full model suite for parsing and segmenting documents
 unstructured[all-models]==0.13.0
+# Includes all document loaders for PDFs, DOCX, and image formats
+unstructured[all-docs]==0.13.0
 
 # Required by unstructured for specific file types
+# Detects MIME types for files dynamically
 python-magic==0.4.27
+# Converts PDF pages into images for OCR-based processing
 pdf2image==1.17.0
 
 # Tesseract OCR (must be installed separately)
@@ -28,4 +32,17 @@ python-dotenv==1.0.0
 ipython
 
 # streamlit for UI
-streamlit
+streamlit==1.38.0
+# Extracts structured text and tables from PDFs
+pdfplumber==0.10.4
+# Lightweight PDF reading/writing
+pypdf==4.0.1
+# Reads and processes Word documents
+python-docx==1.1.0
+tqdm==4.66.2
+# Data manipulation and tabular data handling
+pandas==2.2.0
+# Core numerical computation library
+numpy==1.26.4
+# Keeps compatibility for both local and CI test runners
+unittest-xml-reporting==3.2.0
