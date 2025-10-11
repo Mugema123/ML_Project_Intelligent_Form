@@ -35,7 +35,8 @@ class VectorStoreManager:
        
         vectorstore = Chroma.from_documents(
             documents=chunks,
-            embedding=EMBEDDINGS
+            embedding=EMBEDDINGS,
+             persist_directory=None
         )
 
         print("[DEBUG] Vector store created successfully.")
