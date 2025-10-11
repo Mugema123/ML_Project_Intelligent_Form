@@ -1,214 +1,123 @@
-# Architecture Overview
+# 🧩 Architecture Overview
 
-This document provides a detailed overview of the Intelligent Form Agent's architecture, design patterns, and implementation decisions.
+## 🧠 Intelligent Form Agent System Design
 
-## 🏗️ Design Principles
+The **Intelligent Form Agent** is built around a modular, multi-agent architecture that combines document processing, language understanding, and intelligent task routing using **LangGraph** and **LangChain**.
 
-### 1. Separation of Concerns
-Each module has a single, well-defined responsibility:
-- **Configuration**: Centralized settings and prompts
-- **Processing**: Document loading and vector store management
-- **Agents**: Specialized task execution
-- **Graph**: Workflow orchestration and state management
+---
 
-### 2. Dependency Injection
-Components receive their dependencies rather than creating them, enabling:
-- Easy testing and mocking
-- Flexible configuration
-- Loose coupling between modules
+## 🏗 High-Level Architecture
 
-### 3. Single Responsibility Principle
-Each class and module focuses on one aspect of the system:
-- `UniversalDocumentLoader`: Only handles document loading
-- `VectorStoreManager`: Only manages vector operations
-- `LocalTaskAgent`: Only executes LLM tasks
-
-### 4. Open/Closed Principle
-The system is open for extension but closed for modification:
-- New agents can be added without changing existing code
-- New document formats are supported through the universal loader
-- New routing logic can be added via conditional edges
-
-## 📦 Module Breakdown
-
-### Configuration Layer (`config/`)
-
-**Purpose**: Centralized configuration management
-
-**Key Components**:
-- `settings.py`: LLM configuration, prompts, and system parameters
-
-**Design Pattern**: Configuration Object Pattern
-- All settings in one place
-- Easy to modify behavior without code changes
-- Environment-specific configurations possible
-
-### Processing Layer (`src/processing/`)
-
-**Purpose**: Document ingestion and vector operations
-
-**Key Components**:
-- `document_loader.py`: Universal document loading using Unstructured
-- `vector_store.py`: Vector store creation and retrieval management
-
-**Design Patterns**:
-- **Strategy Pattern**: Different loading strategies for different file types
-- **Factory Pattern**: Creates appropriate processors based on file type
-- **Adapter Pattern**: Adapts various document formats to a common interface
-
-### Agent Layer (`src/agents/`)
-
-**Purpose**: Specialized task execution
-
-**Key Components**:
-- `base_agent.py`: Abstract base class for all agents
-- `specialized_agents.py`: Concrete implementations for QA, summarization, analysis
-
-**Design Patterns**:
-- **Template Method Pattern**: Base agent defines the execution template
-- **Strategy Pattern**: Different prompts and behaviors for different tasks
-- **Command Pattern**: Agents encapsulate task execution
-
-### Graph Layer (`src/graph/`)
-
-**Purpose**: Workflow orchestration and state management
-
-**Key Components**:
-- `state.py`: Defines the shared state structure
-- `nodes.py`: Individual workflow steps
-- `conditional_edges.py`: Routing logic between nodes
-- `builder.py`: Graph construction and compilation
-
-**Design Patterns**:
-- **State Pattern**: Manages complex workflow state transitions
-- **Chain of Responsibility**: Nodes process requests in sequence
-- **Observer Pattern**: State changes trigger appropriate actions
-
-## 🔄 Data Flow
-
-### 1. Request Processing
-```
-User Request → Main Entry Point → Graph Builder → Initial State
+```mermaid
+flowchart TD
+    A[User Input / Form Upload] --> B[UniversalDocumentLoader]
+    B --> C[VectorStoreManager]
+    C --> D[Task Router]
+    D -->|Summarize / Summary| E[Summarization Agent]
+    D -->|Compare / Across / Both| F[Analysis Agent]
+    D -->|Default| G[QA Agent]
+    E --> H[Orchestrator]
+    F --> H
+    G --> H
+    H --> I[Final Response → CLI / Streamlit UI]
 ```
 
-### 2. Document Ingestion
-```
-File Paths → Universal Loader → Document Objects → Vector Store → Retriever
-```
+---
 
-### 3. Task Routing
-```
-User Request Analysis → Task Classification → Agent Selection → Execution
-```
+## 🔄 Data Flow Description
 
-### 4. Response Generation
-```
-Agent Results → Orchestrator → Final Response → User
-```
+1. **Document Ingestion**
+   - The user uploads one or more forms (PDF, DOCX, or image).
+   - The **UniversalDocumentLoader** extracts text using OCR (Tesseract) or native parsers.
+   - The extracted text is split into chunks and passed to the **VectorStoreManager**.
 
-## 🎯 Agent Specialization
+2. **Vector Store Management**
+   - Each document chunk is embedded using `nomic-embed-text` (via Ollama).
+   - Chunks are stored in a **Chroma** vector database running in-memory (thread-safe).
 
-### QA Agent
-- **Purpose**: Answer specific questions about documents
-- **Trigger**: Direct questions without summarization keywords
-- **Strategy**: Retrieval-augmented generation with focused context
+3. **Task Routing**
+   - The **Task Router Node** analyzes the user’s request and document count.
+   - It automatically assigns one of three specialized agents:
+     - `SummarizationAgent` — if the query includes “summarize” or “summary”.
+     - `AnalysisAgent` — if multiple documents are uploaded and the query includes “compare”, “across”, or “difference”.
+     - `QAAgent` — default for single-form or factual questions.
 
-### Summarization Agent
-- **Purpose**: Generate concise document overviews
-- **Trigger**: Requests containing "summarize" or "summary"
-- **Strategy**: Broad context retrieval with summarization prompts
+4. **Agent Execution**
+   - Each agent inherits from a shared `LocalTaskAgent` base class.
+   - Agents use tailored prompts and LLM chains to generate grounded responses.
+   - The LLM (Llama3 via Ollama) combines retrieved document context with the query.
 
-### Analysis Agent
-- **Purpose**: Compare and analyze multiple documents
-- **Trigger**: Multiple documents + comparative keywords
-- **Strategy**: Cross-document context synthesis
+5. **Orchestration**
+   - The **Orchestrator Node** aggregates agent results into a structured, user-facing response.
+   - It also logs debug checkpoints and timing metrics for transparency.
 
-## 🔀 Routing Logic
+6. **Streamlit UI Layer**
+   - The user interacts with the system visually, uploading forms and asking questions.
+   - Session memory retains previous document context for follow-up questions.
+   - Responses and timings are displayed in real time.
 
-### Conditional Routing
-The system uses intelligent routing based on:
+---
 
-1. **Request Content Analysis**:
-   - Keyword detection (summarize, compare, etc.)
-   - Intent classification
-   - Task complexity assessment
+## 🧩 Core Components
 
-2. **Document Context**:
-   - Number of documents
-   - Document types
-   - Content complexity
+| Component | File | Responsibility |
+|------------|------|----------------|
+| **UniversalDocumentLoader** | `src/processing/document_loader.py` | Loads and partitions multi-format documents (PDF, DOCX, PNG, JPG) |
+| **VectorStoreManager** | `src/processing/vector_store.py` | Embeds and stores chunks for retrieval (Chroma + Ollama embeddings) |
+| **Task Router** | `src/graph/nodes.py` | Determines which agent to use based on user query |
+| **QA Agent** | `src/agents/specialized_agents.py` | Answers factual questions about form content |
+| **Summarization Agent** | `src/agents/specialized_agents.py` | Generates concise summaries for single forms |
+| **Analysis Agent** | `src/agents/specialized_agents.py` | Compares procedures, diagnoses, and providers across forms |
+| **Orchestrator Node** | `src/graph/nodes.py` | Synthesizes agent results into final response |
+| **UI Layer (Streamlit)** | `ui_app.py` | Web interface for uploads, questions, and follow-ups |
 
-3. **Fallback Strategy**:
-   - Default to QA agent for ambiguous requests
-   - Error handling for failed routing
+---
 
-## 🧩 Extensibility Points
+## ⚙️ Design Patterns Used
 
-### Adding New Agents
-1. Create new agent class inheriting from `LocalTaskAgent`
-2. Define specialized prompt in `config/settings.py`
-3. Add routing logic in `conditional_edges.py`
-4. Register in `specialized_agents.py`
+| Pattern | Description |
+|----------|-------------|
+| **Chain of Responsibility** | Sequential graph nodes handle specialized tasks (loading → retrieval → reasoning). |
+| **State Pattern** | Maintains contextual state through `AgentState` in LangGraph. |
+| **Strategy Pattern** | Modular agent prompts allow adaptive LLM strategies. |
+| **Template Method** | `LocalTaskAgent.run()` standardizes workflow across agents. |
+| **Factory Pattern** | Document loader automatically detects file types and applies the right parser. |
 
-### Supporting New File Formats
-1. The `unstructured` library handles most formats automatically
-2. For custom formats, extend `UniversalDocumentLoader`
-3. Add format-specific processing logic if needed
+---
 
-### Customizing Behavior
-1. **Prompts**: Modify in `config/settings.py`
-2. **Routing**: Adjust logic in `conditional_edges.py`
-3. **Processing**: Configure parameters in `settings.py`
+## 🔬 Innovation Highlights by *Leonidas Mugema*
 
-## 🔒 Error Handling Strategy
+- **Thread-Safe Chroma Vector Store** – Reengineered for stable multi-thread Streamlit sessions.  
+- **Intelligent Task Router** – Dynamic agent selection via intent-based NLP logic.  
+- **Comprehensive Timer System** – Runtime and latency metrics embedded in CLI and UI.  
+- **Debug-Oriented Architecture** – Rich logging for every agent and node stage.  
 
-### Graceful Degradation
-- Failed document loading doesn't stop the entire process
-- Agent errors are captured and reported
-- System continues with available data
+---
 
-### Error Propagation
-- Errors bubble up through the state system
-- Final orchestrator handles all error scenarios
-- User receives meaningful error messages
+## 🧠 Technology Stack
 
-### Recovery Mechanisms
-- Retry logic for transient failures
-- Fallback agents for specialized failures
-- Default responses for complete failures
+| Category | Tools / Frameworks |
+|-----------|--------------------|
+| LLMs | Ollama (Llama3, Nomic Embeddings) |
+| Framework | LangChain, LangGraph |
+| Database | Chroma (in-memory vector store) |
+| OCR / Parsing | Unstructured + Tesseract |
+| Web UI | Streamlit |
+| Testing | Unittest |
+| Language | Python 3.10+ |
 
-## 🚀 Performance Considerations
+---
 
-### Memory Management
-- Documents are processed in chunks to manage memory
-- Vector stores use efficient storage formats
-- Lazy loading of large documents
+## 🧾 Example Workflow
 
-### Computational Efficiency
-- Local LLM inference optimized for available hardware
-- Parallel processing where possible
-- Caching of expensive operations
+1. User uploads `form1.pdf` and `form2.pdf` through Streamlit.  
+2. Enters the query: *“Compare the diagnosis codes and review types across both forms.”*  
+3. Task Router detects multiple documents → selects **Analysis Agent**.  
+4. Agent retrieves relevant text, reasons contextually, and generates a comparison summary.  
+5. Orchestrator formats and displays the result, including timing info.
 
-### Scalability
-- Modular design allows horizontal scaling
-- Stateless agents enable parallel execution
-- Vector store can be distributed if needed
+---
 
-## 🧪 Testing Strategy
-
-### Unit Testing
-- Each module can be tested in isolation
-- Mock dependencies for focused testing
-- Clear interfaces enable easy mocking
-
-### Integration Testing
-- End-to-end workflow testing
-- Multi-agent coordination testing
-- Error scenario testing
-
-### Performance Testing
-- Document processing benchmarks
-- Memory usage profiling
-- Response time measurements
-
-This architecture provides a solid foundation for a production-ready, maintainable, and extensible intelligent document processing system.
+**Developed by Leonidas Mugema**  
+📍 Austin, Texas  
+📧 [GitHub Profile](https://github.com/Mugema123)
