@@ -1,0 +1,28 @@
+# Core LangChain and LangGraph
+langchain==0.1.16
+langchain-community==0.0.34
+langgraph==0.0.30
+
+# Local LLM and Embeddings
+ollama==0.1.8
+
+# Vector Database
+chromadb==0.4.24
+
+# Universal Document Processing
+unstructured[all-models]==0.13.0
+
+# Required by unstructured for specific file types
+python-magic==0.4.27
+pdf2image==1.17.0
+
+# Tesseract OCR (must be installed separately)
+# On Debian/Ubuntu: sudo apt-get install tesseract-ocr
+# On macOS: brew install tesseract
+pytesseract==0.3.10
+
+# Utilities
+python-dotenv==1.0.0
+
+# For running the example script
+ipython
