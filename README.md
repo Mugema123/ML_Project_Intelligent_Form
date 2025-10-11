@@ -1,133 +1,32 @@
-# Intelligent Form Agent
+# Intelligent Form Agent  
 
-A production-ready, local-first multi-agent system for processing and analyzing various document formats using Ollama and Llama models.
+**Developed by [Leonidas Mugema](https://github.com/Mugema123)**  
+_M.Sc. in Electrical & Computer Engineering (Carnegie Mellon University)_  
+_M.Sc. in Business Analytics (Emory University)_
 
-## 🏗️ Project Structure
+---
 
-```
-intelligent-form-agent/
-├── config/
-│   ├── __init__.py
-│   └── settings.py          # Configuration and prompts
-├── src/
-│   ├── __init__.py
-│   ├── agents/
-│   │   ├── __init__.py
-│   │   ├── base_agent.py    # Base agent class
-│   │   └── specialized_agents.py  # QA, Summary, Analysis agents
-│   ├── graph/
-│   │   ├── __init__.py
-│   │   ├── state.py         # Graph state definition
-│   │   ├── nodes.py         # Graph node implementations
-│   │   ├── conditional_edges.py  # Routing logic
-│   │   └── builder.py       # Graph construction
-│   └── processing/
-│       ├── __init__.py
-│       ├── document_loader.py    # Universal document loader
-│       └── vector_store.py       # Vector store management
-├── main.py                  # Main application entry point
-├── examples.py              # Example usage scenarios
-├── requirements.txt         # Python dependencies
-└── README.md               # This file
-```
+## Overview  
+The Intelligent Form Agent is a multi-agent AI system that can intelligently reads, answer questions, summarizes, and compares forms using LangChain, LangGraph, and Ollama.  
+It supports multiple document formats and automatically routes user questions to the appropriate specialized agent.
 
-## 🚀 Features
+---
 
-- **Multi-Agent Architecture**: Specialized agents for QA, summarization, and analysis
-- **Universal File Support**: PDF, DOCX, images (PNG, JPG), and 20+ more formats
-- **Local Processing**: Runs entirely on your machine using Ollama
-- **Privacy-First**: No data sent to external services
-- **Production-Ready**: Clean architecture with proper separation of concerns
+## Features
+- Multi-Agent Orchestration — QA, Summarization, and Analysis agents coordinated by an intelligent orchestrator.  
+- Dynamic Task Routing — Automatically chooses the right agent based on user intent (“summarize”, “compare”, etc.).  
+- Universal Document Loader — Processes forms: PDF, DOCX, images,.. via OCR (Tesseract).  
+- Interactive Streamlit UI — Upload forms, ask questions, and follow up without re-uploading.  
+- Thread-Safe In-Memory Vector Store — Optimized Chroma integration for Streamlit concurrency.  
+- Performance Timers & Debug Logs — Real-time progress tracking for every stage.  
+- Local Privacy — Runs completely offline with Ollama models (no external API calls).  
 
-## 📋 Prerequisites
+---
 
-### 1. Ollama Setup
-```bash
-# Install Ollama from https://ollama.com/
-# Pull required models
-ollama pull llama3
-ollama pull nomic-embed-text
-```
 
-### 2. Tesseract OCR
-```bash
-# Ubuntu/Debian
-sudo apt-get install tesseract-ocr
+---
 
-# macOS
-brew install tesseract
-```
-
-## 🛠️ Installation
-
-1. **Clone or download the project**
-2. **Install Python dependencies**:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-## 💻 Usage
-
-### Command Line Interface
-
-```bash
-# Basic usage
-python main.py "What is the total amount?" data/invoice.pdf
-
-# Multiple files
-python main.py "Compare these contracts" data/contract1.pdf data/contract2.docx
-
-# Image processing
-python main.py "Extract information from this form" data/form.png
-```
-
-### Programmatic Usage
-
-```python
-from main import IntelligentFormAgent
-
-# Create agent instance
-agent = IntelligentFormAgent()
-
-# Process documents
-response = agent.process_documents(
-    user_request="What is the invoice total?",
-    document_paths=["data/invoice.pdf"]
-)
-
-print(response)
-```
-
-### Example Scenarios
-
-Run the provided examples to see the system in action:
-
-```bash
-python examples.py
-```
-
-## 🔧 Configuration
-
-Modify `config/settings.py` to customize:
-
-- **LLM Model**: Change the Ollama model (default: llama3)
-- **Embeddings Model**: Change the embeddings model (default: nomic-embed-text)
-- **Chunk Settings**: Adjust text chunking parameters
-- **Prompts**: Customize agent prompts for different behaviors
-
-## 🏛️ Architecture
-
-### Multi-Agent System
-
-1. **Document Ingestion Agent**: Processes various file formats and creates vector embeddings
-2. **Task Router**: Analyzes user requests and routes to appropriate specialist
-3. **QA Agent**: Handles question-answering tasks
-4. **Summarization Agent**: Generates document summaries
-5. **Analysis Agent**: Performs multi-document comparative analysis
-6. **Master Orchestrator**: Synthesizes final responses
-
-### Processing Pipeline
-
+## Processing Pipeline
 1. **Document Loading**: Universal loader handles multiple formats
 2. **Text Extraction**: Combines direct extraction and OCR as needed
 3. **Chunking**: Splits documents into manageable pieces
@@ -135,50 +34,162 @@ Modify `config/settings.py` to customize:
 5. **Retrieval**: Finds relevant context for user queries
 6. **Generation**: Uses local LLM to generate responses
 
-## 🧪 Testing
+---
 
-The system automatically handles various scenarios:
+## Project Structure
+```
+intelligent-form-agent/
+├── config/                  # Configuration and prompt settings
+│   └── settings.py
+├── src/
+│   ├── agents/              # Base and specialized agent classes
+│   ├── graph/               # Workflow orchestration & routing
+│   └── processing/          # Document loading & vector management
+├── main.py                  # CLI entry point (timers, orchestration)
+├── ui_app.py                # Streamlit interface with follow-up Q&A
+├── tests/                   # Unit & routing tests
+└── README.md                  
+└── docs/
+    └──architecture.md
 
-- **Single Document QA**: Direct questions about specific documents
-- **Summarization**: Requests containing "summarize" or "summary"
-- **Multi-Document Analysis**: Comparative questions with multiple files
-- **Mixed Formats**: Processing different file types together
+```
 
-## 🔍 Troubleshooting
+---
 
-### Common Issues
+## Installation
+```bash
+# Clone repo
+git clone https://github.com/Mugema123/Autonomize_ML_Assignment.git
+cd Autonomize_ML_Assignment
 
-1. **Ollama not found**: Ensure Ollama is installed and running
-2. **Model not available**: Run `ollama pull llama3` and `ollama pull nomic-embed-text`
-3. **Tesseract errors**: Install Tesseract OCR for image processing
-4. **Import errors**: Ensure all dependencies are installed with `pip install -r requirements.txt`
+# Install dependencies
+pip install -r requirements.txt
 
-### Performance Tips
+# Pull Ollama models
+ollama pull llama3
+ollama pull nomic-embed-text
+```
 
-- **Hardware**: More RAM and CPU cores improve processing speed
-- **Model Selection**: Smaller models (llama3:8b) are faster but less capable
-- **Chunk Size**: Adjust in `config/settings.py` based on document types
+Install Tesseract OCR:
+```bash
+sudo apt install tesseract-ocr
 
-## 📄 Supported File Formats
+# macOS
+brew install tesseract
 
-- **PDFs**: Digital and scanned documents
-- **Microsoft Word**: .docx files
-- **Images**: .png, .jpg, .jpeg (with OCR)
-- **Text Files**: .txt, .md
-- **Web Content**: .html, .xml
-- **Email**: .eml files
-- **And many more** via the Unstructured library
+# Windows
+1. Download the Tesseract installer from: https://github.com/UB-Mannheim/tesseract/wiki
+2. Run the installer (it will install to C:\Program Files\Tesseract-OCR by default)
+3. Add the installation path to your system environment variable PATH: C:\Program Files\Tesseract-OCR
+4. Verify installation:
+tesseract --version
+```
 
-## 🤝 Contributing
+---
 
-This is a production-ready codebase following best practices:
+## Usage
 
-- **Modular Design**: Each component has a single responsibility
-- **Type Hints**: Full type annotation for better code quality
-- **Documentation**: Comprehensive docstrings and comments
-- **Error Handling**: Robust error handling throughout
-- **Extensibility**: Easy to add new agents or processing capabilities
+### CLI Mode
+```bash
+# Summarize one form
+python main.py "Summarize this authorization request form." data/1.png
 
-## 📝 License
+# Compare multiple forms
+python main.py "Compare the review types, diagnosis codes, and procedures across forms." data/1.png data/2.png
+```
 
-This project is designed for educational and research purposes. Please ensure compliance with the licenses of all dependencies, especially Ollama and the language models used.
+### Streamlit Web App
+```bash
+streamlit run ui_app.py
+```
+Upload forms, type your question, and follow up in real time.
+
+---
+
+## Demo Scenarios
+
+### Single-Form Example (QA)
+**Form:** Texas Prior Authorization Request Form (data/1.png)  
+
+User: “What services or procedures are requested in this form?”  
+Agent (QA):  
+![Intelligent Form Agent Demo](data/QA.PNG)  
+
+---
+
+### Single-Form Example (“Summarization)
+**Form:** Texas Prior Authorization Request Form (data/1.png)  
+
+User: “Summarize the key details of this authorization request form.”  
+Agent (Summarize):  
+![Intelligent Form Agent Demo](data/Summarize.PNG)  
+
+---
+
+### Multi-Form Comparison Example (Analysis Agent)
+**Forms:** data/1.png and data/2.png  
+
+User: “Compare the review types, diagnosis codes, and procedures across forms.”  
+Agent (Analysis):  
+![Intelligent Form Agent Demo](data/Analysis.PNG)  
+
+---
+
+## Architecture Summary
+Each request flows through these layers:
+```
+[Document Loader] → [Vector Store Manager] → [Task Router] → 
+   ├── QA Agent
+   ├── Summarization Agent
+   └── Analysis Agent
+→ [Orchestrator] → Final Response
+```
+Implemented using LangGraph + LangChain with stateful orchestration.
+
+---
+
+## Testing
+```bash
+python -m unittest discover -s tests -v
+```
+### Key Tests
+- test_task_routing.py – verifies the orchestrator triggers the correct agent  
+- test_pipeline.py – end-to-end functional validation (loading → embedding → response)
+
+---
+
+## Creative Enhancements by Leonidas Mugema 
+- Timer Summary — Real-time runtime logs for ingestion, vectorization & response  
+- Dynamic Multi-File Routing — Adaptive agent switching (QA, Summary, Analysis)   
+- Deep Debug Hooks — [DEBUG] checkpoints for every pipeline stage  
+
+---
+
+## Requirements
+Core dependencies (requirements.txt):
+
+```
+langchain==0.2.6
+langgraph==0.0.30
+langchain-community==0.2.6
+chromadb==0.4.24
+unstructured[all-docs]==0.13.0
+pytesseract==0.3.10
+pdfplumber==0.10.4
+pypdf==4.0.1
+python-docx==1.1.0
+ollama==0.1.4
+tqdm==4.66.2
+pandas==2.2.0
+numpy==1.26.4
+streamlit==1.38.0
+pytest==8.2.1
+unittest-xml-reporting==3.2.0
+```
+
+---
+
+## Author
+**Developed by Leonidas Mugema**  
+Austin, Texas  
+[GitHub Profile](https://github.com/Mugema123)
