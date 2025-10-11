@@ -27,4 +27,5 @@ python-dotenv==1.0.0
 # For running the example script
 ipython
 
+# streamlit for UI
 streamlit

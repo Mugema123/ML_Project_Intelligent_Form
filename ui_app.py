@@ -12,12 +12,25 @@ st.set_page_config(
 )
 
 st.title("🧠 Intelligent Form Agent")
-st.write("Upload your form(s) and ask a question — the AI will analyze, summarize, or compare them automatically.")
+
+st.markdown("""
+<div class="info-box">
+    <h4>🎯 What can this agent do?</h4>
+    <ul>
+        <li>📄 Process various document form formats</li>
+        <li>💬 Answer questions about your forms</li>
+        <li>📊 Generate summaries of form content</li>
+        <li>🔍 Analyze multiple forms together for holistic insights</li>
+    </ul>
+</div>
+""", unsafe_allow_html=True)
+
+
 
 # --- Sidebar for settings ---
 st.sidebar.header("⚙️ Settings")
-st.sidebar.write("You can upload multiple files for analysis or comparison.")
-st.sidebar.write("Supported formats: PDF, DOCX, PNG, JPG")
+st.sidebar.write("You can upload multiple files for Answering questions,Generating summaries, Analyzing/comparing multiple forms.")
+st.sidebar.write("Supported formats: PDF, DOCX, PNG, JPG,...")
 
 # --- File uploader ---
 uploaded_files = st.file_uploader(
