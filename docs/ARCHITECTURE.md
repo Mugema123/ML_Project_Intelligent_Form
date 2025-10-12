@@ -27,7 +27,7 @@ flowchart TD
 ## 🔄 Data Flow Description
 
 1. **Document Ingestion**
-   - The user uploads one or more forms (PDF, DOCX, or image).
+   - The user uploads one or more forms (PDF, DOCX, image,..).
    - The **UniversalDocumentLoader** extracts text using OCR (Tesseract) or native parsers.
    - The extracted text is split into chunks and passed to the **VectorStoreManager**.
 
