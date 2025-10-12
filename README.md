@@ -7,8 +7,10 @@ _M.Sc. in Business Analytics (Emory University)_
 ---
 
 ## Overview  
-The Intelligent Form Agent is a multi-agent AI system that can intelligently reads, answer questions, summarizes, and compares forms using LangChain, LangGraph, and Ollama.  
-It supports multiple document formats and automatically routes user questions to the appropriate specialized agent.
+The **Intelligent Form Agent** is a production-ready, local-first multi-agent system designed to extract, read, and understand diverse forms.
+It processes both structured and unstructured data using a **universal document loader**, then performs **question answering, summarization, and multi-document analysis** through specialized agents.
+The system leverages **Retrieval-Augmented Generation (RAG)**, combining **vector-based retrieval** with **graph-based orchestration** through **LangChain** and **LangGraph** to ensure responses are accurate, explainable, and contextually grounded in the source documents.
+Built with a **clean, modular architecture, an interactive Streamlit interface,** and powered by **local LLMs** via **Ollama**, it enables intelligent, privacy-preserving document understanding.
 
 ---
 
