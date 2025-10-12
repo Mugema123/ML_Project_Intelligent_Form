@@ -176,10 +176,13 @@ Overall, the system meets all required evaluation standards, demonstrating funct
  
 ---
 
-## Creativity
-- Timer Summary — Real-time runtime logs for ingestion, vectorization & response  
-- Dynamic Multi-File Routing — Adaptive agent switching (QA, Summary, Analysis)   
-- Deep Debug Hooks — [DEBUG] checkpoints for every pipeline stage  
+## 🚀 Creativity & Innovations  
+
+- 🧠 **Retrieval-Augmented Generation (RAG) Integration** — Implemented a full RAG pipeline combining Ollama embeddings, Chroma retrieval, and LLM reasoning to generate grounded, explainable responses.  
+- ⚙️ **Dynamic Multi-Agent Routing** — Designed an intelligent task router that automatically assigns QA, Summarization, or Analysis agents based on user intent and document context.  
+- 💬 **Streamlit Interactive UI with Memory** — Developed a local, privacy-preserving Streamlit interface that supports form uploads, contextual Q&A.  
+- 🕒 **Performance Monitoring System** — Added detailed runtime timers and  [DEBUG] checkpoints for every pipeline stage
+- 🧩 **Universal Document Loader with OCR** — Built a flexible ingestion layer using Tesseract and Unstructured to process PDFs, DOCX, images,.., enabling both structured and unstructured data handling.  
 
 ---
 
