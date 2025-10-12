@@ -24,8 +24,6 @@ It supports multiple document formats and automatically routes user questions to
 ---
 
 
----
-
 ## Processing Pipeline
 1. **Document Loading**: Universal loader handles multiple formats
 2. **Text Extraction**: Combines direct extraction and OCR as needed
