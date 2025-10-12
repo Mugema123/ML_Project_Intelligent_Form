@@ -1,48 +1,59 @@
+# ============================================================
+# 🧠 Intelligent Form Agent - Requirements
+# Developed by Leonidas Mugema
+# ============================================================
+
+# ----------------------------
 # Core LangChain and LangGraph
-langchain==0.1.16
-langchain-community==0.0.34
-langgraph==0.0.30
+# ----------------------------
+langchain==0.1.16                # Core framework for LLM workflows
+langchain-community==0.0.34      # Community modules and integrations
+langgraph==0.0.30                # Manages multi-agent graph orchestration
 
+# ----------------------------
 # Local LLM and Embeddings
-ollama==0.1.8
+# ----------------------------
+ollama==0.1.8                    # Interface for local LLM inference and embeddings
 
+# ----------------------------
 # Vector Database
-chromadb==0.4.24
+# ----------------------------
+chromadb==0.4.24                 # Vector store for embedding retrieval
 
-# Full model suite for parsing and segmenting documents
-unstructured[all-models]==0.13.0
-# Includes all document loaders for PDFs, DOCX, and image formats
-unstructured[all-docs]==0.13.0
+# ----------------------------
+# Document Processing and OCR
+# ----------------------------
+unstructured[all-models]==0.13.0 # Full suite of models for document parsing
+unstructured[all-docs]==0.13.0   # Document loaders for PDFs, DOCX, and images
+python-magic==0.4.27             # Detects file MIME types dynamically
+pdf2image==1.17.0                # Converts PDF pages into images for OCR
+pytesseract==0.3.10              # Python wrapper for Tesseract OCR
+pdfplumber==0.10.4               # Extracts structured text and tables from PDFs
+pypdf==4.0.1                     # Lightweight PDF reader/writer
+python-docx==1.1.0               # Parses and manipulates DOCX documents
 
-# Required by unstructured for specific file types
-# Detects MIME types for files dynamically
-python-magic==0.4.27
-# Converts PDF pages into images for OCR-based processing
-pdf2image==1.17.0
+# ----------------------------
+# Image and Layout Support (required by OCR and pdf2image)
+# ----------------------------
+Pillow==10.3.0                   # Image processing library (required for OCR)
+opencv-python==4.8.0.76          # Used by unstructured and OCR workflows
 
-# Tesseract OCR (must be installed separately)
-# On Debian/Ubuntu: sudo apt-get install tesseract-ocr
-# On macOS: brew install tesseract
-pytesseract==0.3.10
+# ----------------------------
+# Utilities and Environment
+# ----------------------------
+python-dotenv==1.0.0             # Loads environment variables from .env
+tqdm==4.66.2                     # Progress bar for loops and loading
+pandas==2.2.0                    # Data manipulation and tabular data handling
+numpy==1.26.4                    # Core numerical computation library
+ipython                          # Interactive shell for local testing
 
-# Utilities
-python-dotenv==1.0.0
+# ----------------------------
+# Streamlit UI
+# ----------------------------
+streamlit==1.50.0               # Interactive web-based UI for the Intelligent Form Agent
 
-# For running the example script
-ipython
-
-# streamlit for UI
-streamlit==1.38.0
-# Extracts structured text and tables from PDFs
-pdfplumber==0.10.4
-# Lightweight PDF reading/writing
-pypdf==4.0.1
-# Reads and processes Word documents
-python-docx==1.1.0
-tqdm==4.66.2
-# Data manipulation and tabular data handling
-pandas==2.2.0
-# Core numerical computation library
-numpy==1.26.4
-# Keeps compatibility for both local and CI test runners
-unittest-xml-reporting==3.2.0
+# ----------------------------
+# Testing and Quality Assurance
+# ----------------------------
+pytest==7.4.0                   # Unit testing framework
+unittest-xml-reporting==3.2.0    # Test result reporting in XML for CI/CD pipelines
