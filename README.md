@@ -117,14 +117,24 @@ Agent (QA):
 
 ---
 
-### Single-Form Example (“Summarization)
+### Single-Form Example (QA)
+**Form:** Texas Prior Authorization Request Form (data/form1.pdf)  
+
+User: “What is the patient’s name and date of birth on this form?”  
+Agent (QA):  
+![Intelligent Form Agent Demo](data/QA2.PNG)  
+
+---
+
+### Single-Form Example (“Summarization")
 **Form:** Texas Prior Authorization Request Form (data/1.png)  
 
-User: “Summarize the key details of this authorization request form.”  
+User: “Summarize the key details of the patient, provider, and requested procedures.”  
 Agent (Summarize):  
 ![Intelligent Form Agent Demo](data/Summarize.PNG)  
 
 ---
+
 
 ### Multi-Form Comparison Example (Analysis Agent)
 **Forms:** data/1.png and data/2.png  
